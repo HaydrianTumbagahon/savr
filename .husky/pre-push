@@ -1,0 +1,9 @@
+#!/usr/bin/env sh
+. "$(dirname "$0")/_/husky.sh"
+
+# Run a quick build before pushing to catch Vercel/build issues early
+echo "Running quick build check before push..."
+npm run build --silent || {
+  echo "Build failed — aborting push. Fix errors locally then try again."
+  exit 1
+}
