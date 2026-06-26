@@ -62,7 +62,6 @@ export default function News() {
       return
     }
 
-    const apiBase = import.meta.env.VITE_API_BASE || 'http://localhost:5174'
     const fetchUrl = selectedArticle.url
     if (!fetchUrl) {
       setArticleError('No source URL available for this article')
@@ -73,7 +72,7 @@ export default function News() {
     setArticleError(null)
     setArticleHtml(null)
 
-    fetch(`${apiBase}/api/fetchArticle?url=${encodeURIComponent(fetchUrl)}`)
+    fetch(`/api/fetchArticle?url=${encodeURIComponent(fetchUrl)}`)
       .then((res) => res.json())
       .then((data) => {
         if (!mounted) return
